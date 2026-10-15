@@ -1,0 +1,126 @@
+<div class="login-page">
+  <header class="top-nav">
+    <div class="brand-row">
+      <div class="brand-badge">BYD</div>
+      <div class="brand-title">BYD Charge TN</div>
+    </div>
+
+    <nav class="menu" aria-label="Main navigation">
+      <a href="#">Carte</a>
+      <a href="#">Reserver</a>
+      <a href="#">Sessions</a>
+      <a href="#">Favoris</a>
+      <a href="#">Abonnements</a>
+    </nav>
+
+    <div class="auth-row">
+      <a class="login" routerLink="/login">Connexion</a>
+      <button type="button" class="create-account" routerLink="/signup">S'inscrire</button>
+    </div>
+  </header>
+
+  <main class="login-container">
+    <section class="left-section">
+      <div class="network-pill">
+        <span class="dot"></span>
+        RÉSEAU BYD TUNISIE — 847 BORNES ACTIVES
+      </div>
+
+      <h1 class="hero-title">
+        Rechargez votre
+        <br />
+        BYD <span>n'importe où</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Localisez, réservez et payez en temps réel.
+      </p>
+
+      <div class="cta-row">
+        <button class="cta-secondary" type="button">En savoir plus</button>
+        <button class="cta-primary" type="button">Créer un compte</button>
+      </div>
+    </section>
+
+    <section class="right-section">
+      <div class="login-form-container">
+        <div class="form-header">
+          <p class="form-kicker">CONNEXION</p>
+          <h2>Bienvenue</h2>
+          <p class="form-subtitle">Connectez-vous à votre espace BYD Charge</p>
+        </div>
+
+        <div *ngIf="successMessage" class="login-success-message">
+          <div class="success-box">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <p class="success-text">{{ successMessage }}</p>
+            <p class="success-subtext">Redirection vers la page d'accueil...</p>
+          </div>
+        </div>
+
+        <form *ngIf="!successMessage" class="login-form" (ngSubmit)="onLogin()">
+          <div class="form-group">
+            <label for="usernameOrEmail">NOM D'UTILISATEUR OU EMAIL</label>
+            <input
+              type="text"
+              id="usernameOrEmail"
+              [(ngModel)]="usernameOrEmail"
+              name="usernameOrEmail"
+              placeholder="Nom d'utilisateur ou adresse email"
+              class="form-input"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">MOT DE PASSE</label>
+            <input
+              type="password"
+              id="password"
+              [(ngModel)]="password"
+              name="password"
+              placeholder="••••••••••"
+              class="form-input"
+            />
+          </div>
+
+          <div class="form-actions">
+            <label class="remember-me">
+              <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe" />
+              <span>Se souvenir de moi</span>
+            </label>
+            <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+          </div>
+
+          <div *ngIf="error" class="error-message">
+            {{ error }}
+          </div>
+
+          <button type="submit" class="login-btn" [disabled]="loading">
+            {{ loading ? 'Connexion en cours...' : 'Se connecter ->' }}
+          </button>
+        </form>
+
+        <div class="social-section">
+          <p class="or-divider">ou</p>
+
+          <div class="social-buttons">
+            <button type="button" class="social-btn google-btn" (click)="onGoogleLogin()">
+              Google
+            </button>
+            <button type="button" class="social-btn apple-btn" (click)="onAppleLogin()">
+              🍎 Apple
+            </button>
+          </div>
+        </div>
+
+        <div class="signup-section">
+          <p>Pas encore de compte ? <a routerLink="/signup" class="signup-link">Créer un compte -></a></p>
+        </div>
+
+        <div class="security-info">
+          <p>Sécurisé par Keyclock-SSO • SSL 256-bit</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

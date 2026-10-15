@@ -1,0 +1,313 @@
+<div class="landing-page">
+  <header class="top-nav">
+    <div class="brand-row">
+      <div class="brand-badge">BYD</div>
+      <div class="brand-title">BYD Charge</div>
+    </div>
+
+    <nav class="menu" aria-label="Main navigation">
+      <a class="active" href="#">Carte</a>
+      <a href="#">Reserver</a>
+      <a href="#">Mes Sessions</a>
+      <a href="#">Abonnements</a>
+    </nav>
+
+    <div class="auth-row">
+      <a class="login" routerLink="/login">Connexion</a>
+      <button type="button" class="create-account" routerLink="/signup">Creer un compte</button>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="hero">
+      <div class="network-pill">
+        <span class="dot"></span>
+        RESEAU BYD - 847 BORNES ACTIVES
+      </div>
+
+      <h1 class="hero-title">
+        Rechargez
+        <br />
+        votre <span>BYD</span>
+        <br />
+        n'importe ou
+      </h1>
+
+      <p class="hero-subtitle">
+        Localisez, reservez et gerez vos sessions de recharge en temps reel.
+        <br />
+        Reseau national de bornes ultra-rapides DC &amp; AC.
+      </p>
+
+      <div class="cta-row">
+        <button class="cta-primary" type="button">Trouver une borne -></button>
+        <button class="cta-secondary" type="button">Voir la carte</button>
+      </div>
+
+      <div class="stats-row" aria-label="Statistiques du reseau">
+        <div class="stat">
+          <p class="stat-value">847<span>+</span></p>
+          <p class="stat-label">BORNES ACTIVES</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value">320<span>kW</span></p>
+          <p class="stat-label">PUISSANCE MAX DC</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value">98<span>%</span></p>
+          <p class="stat-label">DISPONIBILITE</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value">24<span>/7</span></p>
+          <p class="stat-label">SUPPORT ACTIF</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section">
+      <aside class="stations-panel">
+        <p class="panel-kicker">CARTE DES BORNES</p>
+        <h3>Stations proches</h3>
+        <div class="search-box">Tunis Centre</div>
+        <div class="status-filter">
+          <span class="active">TOUS</span>
+          <span>DISPONIBLE</span>
+          <span>OCCUPEE</span>
+        </div>
+
+        <div class="station-item active">
+          <div>
+            <p class="station-name">BYD Hub - Centre Urbain</p>
+            <p class="station-meta">6 bornes disponibles</p>
+          </div>
+          <p class="station-power">300 kW DC</p>
+        </div>
+
+        <div class="station-item">
+          <div>
+            <p class="station-name">BYD Station - Lac 1</p>
+            <p class="station-meta busy">2 occupes / 4 libres</p>
+          </div>
+          <p class="station-power">160 kW DC</p>
+        </div>
+
+        <div class="station-item">
+          <div>
+            <p class="station-name">BYD Point - Ennasr</p>
+            <p class="station-meta offline">Complet</p>
+          </div>
+          <p class="station-power">22 kW AC</p>
+        </div>
+
+        <div class="station-item">
+          <div>
+            <p class="station-name">BYD Hub - Marsa</p>
+            <p class="station-meta">4 disponibles</p>
+          </div>
+          <p class="station-power">240 kW DC</p>
+        </div>
+      </aside>
+
+      <div class="map-canvas">
+        <div class="grid"></div>
+        <div class="glow g1"></div>
+        <div class="glow g2"></div>
+        <div class="glow g3"></div>
+        <div class="pin pink"></div>
+        <div class="pin orange"></div>
+        <article class="mini-card">
+          <p>BYD Hub - Centre Urbain</p>
+          <small>2x 350 kW | 3x AC</small>
+          <button type="button">Reserver maintenant</button>
+        </article>
+        <p class="legend">Disponible | Occupee | Complet</p>
+      </div>
+    </section>
+
+    <section class="planner">
+      <div class="section-title">
+        <p class="panel-kicker">RESERVATION</p>
+        <h2>Planifiez votre session</h2>
+        <p>Reservez votre creneau en moins de 2 minutes. Garantie disponibilite.</p>
+      </div>
+
+      <div class="planner-grid">
+        <div class="planner-form">
+          <div class="wizard-row">
+            <span class="on">1 Station</span>
+            <span class="on">2 Creneau</span>
+            <span>3 Vehicule</span>
+            <span>4 Paiement</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">08 Mars 2026</div>
+            <div class="field">1 heure</div>
+          </div>
+
+          <div class="time-grid">
+            <button type="button">07:30</button>
+            <button type="button">08:00</button>
+            <button type="button" class="on">10:00</button>
+            <button type="button">11:30</button>
+            <button type="button">12:00</button>
+            <button type="button">13:30</button>
+          </div>
+
+          <div class="connector-grid">
+            <button type="button" class="on">CCS2<br /><small>DC - 320 kW</small></button>
+            <button type="button">Type 2<br /><small>AC - 22 kW</small></button>
+            <button type="button">CHAdeMO<br /><small>DC - 150 kW</small></button>
+          </div>
+
+          <div class="field full">BYD Han EV</div>
+          <div class="charge-bar">
+            <span>20%</span>
+            <div class="bar"><i></i></div>
+            <span>100%</span>
+          </div>
+          <button class="submit" type="button">Suivant - Vehicule -></button>
+
+          <h3>Recharge pensee
+            <br />
+            pour votre quotidien
+          </h3>
+        </div>
+
+        <aside class="booking-summary">
+          <h4>Resume de reservation</h4>
+          <div class="summary-card">
+            <p>BYD Hub - Centre Urbain</p>
+            <small>2x 350 kW | 3x AC</small>
+          </div>
+
+          <div class="summary-lines">
+            <p><span>Date</span><strong>08 Mars 2026</strong></p>
+            <p><span>Heure</span><strong>10:00 - 11:00</strong></p>
+            <p><span>Connecteur</span><strong>CCS2 - 320 kW</strong></p>
+            <p><span>Vehicule</span><strong>BYD Han EV</strong></p>
+          </div>
+
+          <div class="summary-charge">
+            <div><span>Etat initial</span><strong>42 kWh</strong></div>
+            <div><span>Energie estimee</span><strong>74 kWh</strong></div>
+            <div><span>Frais de reservation</span><strong>2.00 TND</strong></div>
+          </div>
+
+          <p class="total">~19.64 TND</p>
+          <button type="button">Confirmer la reservation +</button>
+          <small class="hint">Annulation gratuite 15 min avant la session.</small>
+        </aside>
+      </div>
+    </section>
+
+    <section class="benefits-grid">
+      <article>
+        <h5>Ultra-Rapide 320 kW</h5>
+        <p>Recuperez 80% en moins de 20 min.</p>
+      </article>
+      <article>
+        <h5>Reservation en temps reel</h5>
+        <p>Bloquez votre borne jusqu'a 7 jours.</p>
+      </article>
+      <article>
+        <h5>Suivi en direct</h5>
+        <p>Suivez l'etat de charge en temps reel.</p>
+      </article>
+      <article>
+        <h5>Paiement flexible</h5>
+        <p>CB, wallet ou paiement a la borne.</p>
+      </article>
+      <article>
+        <h5>Reseau national</h5>
+        <p>847 points de charge repartis partout.</p>
+      </article>
+      <article>
+        <h5>Garantie 98% uptime</h5>
+        <p>Maintenance predictive 24/7.</p>
+      </article>
+    </section>
+
+    <section class="history-section">
+      <p class="panel-kicker">HISTORIQUE</p>
+      <h2>Mes sessions recentes</h2>
+      <div class="history-table">
+        <div class="head">STATION</div>
+        <div class="head">DATE / HEURE</div>
+        <div class="head">DUREE</div>
+        <div class="head">ENERGIE</div>
+        <div class="head">COUT</div>
+        <div class="head">STATUT</div>
+
+        <div>BYD Hub - Lac 1</div>
+        <div>05 Mars 2026 - 09:30</div>
+        <div>52 min</div>
+        <div class="green">38.4 kWh</div>
+        <div>16.13 TND</div>
+        <div><span class="badge success">Terminee</span></div>
+
+        <div>BYD Station - Ennasr</div>
+        <div>02 Mars 2026 - 14:15</div>
+        <div>1h 05min</div>
+        <div class="green">55.7 kWh</div>
+        <div>23.11 TND</div>
+        <div><span class="badge success">Terminee</span></div>
+
+        <div>BYD Hub - Centre Urbain</div>
+        <div>08 Mars 2026 - 10:00</div>
+        <div>60 min</div>
+        <div>--</div>
+        <div>~19.64 TND</div>
+        <div><span class="badge info">A venir</span></div>
+
+        <div>BYD Point - Marsa</div>
+        <div>28 Fev 2026 - 17:45</div>
+        <div>--</div>
+        <div>--</div>
+        <div>0.00 TND</div>
+        <div><span class="badge danger">Annule</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="foot-brand">
+        <div class="brand-row">
+          <div class="brand-badge">BYD</div>
+          <div class="brand-title small">BYD Charge</div>
+        </div>
+        <p>Le reseau de recharge officiel BYD<br />en Tunisie, performant et disponible.</p>
+      </div>
+
+      <div class="foot-col">
+        <h6>RESEAU</h6>
+        <a href="#">Carte des bornes</a>
+        <a href="#">Nouvelles stations</a>
+        <a href="#">Partenaires</a>
+      </div>
+      <div class="foot-col">
+        <h6>COMPTE</h6>
+        <a href="#">Mon profil</a>
+        <a href="#">Mes reservations</a>
+        <a href="#">Facturation</a>
+      </div>
+      <div class="foot-col">
+        <h6>SUPPORT</h6>
+        <a href="#">Centre d'aide</a>
+        <a href="#">Contact</a>
+        <a href="#">Mentions legales</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 BYD Charge Tunisie. Tous droits reserves.</p>
+      <div class="socials">
+        <span>x</span>
+        <span>in</span>
+        <span>f</span>
+        <span>▶</span>
+      </div>
+    </div>
+  </footer>
+</div>

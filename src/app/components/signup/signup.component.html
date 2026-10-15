@@ -1,0 +1,208 @@
+<div class="signup-page">
+  <header class="top-nav">
+    <div class="brand-row">
+      <div class="brand-badge">BYD</div>
+      <div class="brand-title">BYD Charge TN</div>
+    </div>
+
+    <nav class="menu" aria-label="Main navigation">
+      <a href="#">Carte</a>
+      <a href="#">Reserver</a>
+      <a href="#">Sessions</a>
+      <a href="#">Favoris</a>
+      <a href="#">Abonnements</a>
+    </nav>
+
+    <div class="auth-row">
+      <a class="login" routerLink="/login">Connexion</a>
+      <button type="button" class="create-account" routerLink="/signup">S'inscrire</button>
+    </div>
+  </header>
+
+  <main class="signup-container">
+    <div class="signup-content">
+      <h1 class="page-title">Créer votre compte</h1>
+
+      <!-- Steps Indicator -->
+      <div class="steps-indicator">
+        <div class="step" [class.active]="currentStep === 1">
+          <div class="step-number">1</div>
+          <span class="step-label">{{ getStepLabel(1) }}</span>
+        </div>
+        <div class="step-divider" [class.active]="currentStep >= 2"></div>
+
+        <div class="step" [class.active]="currentStep === 2">
+          <div class="step-number">2</div>
+          <span class="step-label">{{ getStepLabel(2) }}</span>
+        </div>
+        <div class="step-divider" [class.active]="currentStep >= 3"></div>
+
+        <div class="step" [class.active]="currentStep === 3">
+          <div class="step-number">3</div>
+          <span class="step-label">{{ getStepLabel(3) }}</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Personal Information -->
+      <form *ngIf="currentStep === 1" class="form-section" (ngSubmit)="registerAccount()">
+        <div class="form-section-title">
+          <h3>ÉTAPE 1 — INFORMATIONS PERSONNELLES</h3>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group full">
+            <label for="username">NOM D'UTILISATEUR *</label>
+            <input
+              type="text"
+              id="username"
+              [(ngModel)]="formData.username"
+              name="username"
+              placeholder="Nom d'utilisateur"
+              class="form-input"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group full">
+            <label for="email">EMAIL *</label>
+            <input
+              type="email"
+              id="email"
+              [(ngModel)]="formData.email"
+              name="email"
+              placeholder="Adresse email"
+              class="form-input"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group full">
+            <label for="telephone">TÉLÉPHONE *</label>
+            <input
+              type="tel"
+              id="telephone"
+              [(ngModel)]="formData.telephone"
+              name="telephone"
+              placeholder="Numéro de téléphone"
+              class="form-input"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row password-row">
+          <div class="form-group">
+            <label for="password">MOT DE PASSE *</label>
+            <input
+              type="password"
+              id="password"
+              [(ngModel)]="formData.password"
+              (input)="onPasswordChange()"
+              name="password"
+              placeholder="••••••••"
+              class="form-input"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">CONFIRMER MDP *</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              [(ngModel)]="formData.confirmPassword"
+              name="confirmPassword"
+              placeholder="••••••••"
+              class="form-input"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Password Strength Indicator -->
+        <div class="password-strength-container">
+          <div class="strength-bars">
+            <div class="strength-bar" [class]="passwordStrengthColor"></div>
+            <div class="strength-bar" [class]="passwordStrength > 33 ? passwordStrengthColor : ''"></div>
+            <div class="strength-bar" [class]="passwordStrength > 66 ? passwordStrengthColor : ''"></div>
+          </div>
+          <span class="strength-label" [class]="passwordStrengthColor">{{ passwordStrengthLabel }}</span>
+        </div>
+
+        <!-- Checkboxes -->
+        <div class="checkboxes-section">
+          <label class="checkbox-item">
+            <input
+              type="checkbox"
+              [(ngModel)]="formData.acceptConditions"
+              name="acceptConditions"
+              required
+            />
+            <span>J'accepte les Conditions d'utilisation et la Politique de confidentialité</span>
+          </label>
+
+          <label class="checkbox-item">
+            <input
+              type="checkbox"
+              [(ngModel)]="formData.receiveOffers"
+              name="receiveOffers"
+            />
+            <span>Recevoir les offres et nouveautés BYD Charge TN</span>
+          </label>
+        </div>
+
+        <!-- Error Message -->
+        <div *ngIf="error" class="error-message">
+          {{ error }}
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="form-actions">
+          <button type="button" class="btn-back" routerLink="/login">
+            ← Retour
+          </button>
+          <button type="submit" class="btn-next" [disabled]="loading">
+            {{ loading ? 'Création du compte...' : 'Suivant → Véhicule BYD' }}
+          </button>
+        </div>
+      </form>
+
+      <!-- Step 2: Vehicle Information -->
+      <div *ngIf="currentStep === 2" class="form-section">
+        <app-vehicle
+          (onContinue)="onVehicleContinue($event)"
+          (onBack)="onVehicleBack()">
+        </app-vehicle>
+
+        <div *ngIf="error" class="error-message">
+          {{ error }}
+        </div>
+      </div>
+
+      <!-- Step 3: OTP Verification -->
+      <div *ngIf="currentStep === 3" class="form-section">
+        <div *ngIf="successMessage" class="success-message">
+          <div class="success-box">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <p class="success-text">{{ successMessage }}</p>
+            <p class="success-subtext">Redirection vers la page de connexion...</p>
+          </div>
+        </div>
+        <div *ngIf="!successMessage">
+          <div class="form-section-title">
+            <h3>ÉTAPE 3 — VÉRIFICATION OTP</h3>
+          </div>
+          <app-otp
+            [identifier]="formData.telephone"
+            (onValidate)="onOtpValidate($event)"
+            (onBack)="onOtpBack()">
+          </app-otp>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
